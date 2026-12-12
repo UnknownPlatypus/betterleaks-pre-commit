@@ -1,0 +1,23 @@
+name: mirror
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - run: >-
+          pipx run --spec pre-commit-mirror-maker pre-commit-mirror .
+          --language=python --package-name=betterleaks-cli --id=betterleaks
+          --description="Detect hardcoded secrets using Betterleaks"
+          --entry='betterleaks fs --redact --no-banner --log-level=warn' --types=file
+      - run: git push origin HEAD:main --tags
