@@ -6,5 +6,5 @@ from setuptools import setup
 setup(
     name='pre_commit_placeholder_package',
     version='0.0.0',
-    install_requires=['betterleaks-cli==2.0.0rc20'],
+    install_requires=['betterleaks-cli==2.0.0rc21'],
 )
