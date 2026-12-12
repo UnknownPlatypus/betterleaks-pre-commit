@@ -12,3 +12,13 @@ repos:
     hooks:
       - id: betterleaks
 ```
+
+If you have a `.betterleaksignore` at the repository root, pass it explicitly:
+Betterleaks looks for the default one next to each scanned file,
+so files in subfolders would not use it.
+The hook doesn't pass it for you because betterleaks fails when the file is missing.
+
+```yaml
+      - id: betterleaks
+        args: [--ignore-file, .betterleaksignore]
+```
