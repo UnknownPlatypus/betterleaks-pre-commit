@@ -1,0 +1,10 @@
+-   id: betterleaks
+    name: 'betterleaks-cli'
+    description: 'Detect hardcoded secrets using Betterleaks'
+    entry: betterleaks fs --redact --no-banner --log-level=warn
+    language: python
+    'types': [file]
+    args: []
+    require_serial: false
+    additional_dependencies: []
+    minimum_pre_commit_version: '0'
