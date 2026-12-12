@@ -1,9 +1,6 @@
 # betterleaks-pre-commit
 
-A [pre-commit](https://pre-commit.com/) hook that scans files for hardcoded secrets with
-`betterleaks fs --redact`, using the prebuilt
-[`betterleaks-cli`](https://pypi.org/project/betterleaks-cli/) wheels from PyPI.
-Tags follow [Betterleaks](https://github.com/betterleaks/betterleaks) releases.
+A [pre-commit](https://pre-commit.com/) hook that scans files for hardcoded secrets with `betterleaks fs --redact`, using the prebuilt [`betterleaks-cli`](https://pypi.org/project/betterleaks-cli/) wheels from PyPI.
 
 ```yaml
 repos:
@@ -14,9 +11,6 @@ repos:
 ```
 
 If you have a `.betterleaksignore` at the repository root, pass it explicitly:
-Betterleaks looks for the default one next to each scanned file,
-so files in subfolders would not use it.
-The hook doesn't pass it for you because betterleaks fails when the file is missing.
 
 ```yaml
       - id: betterleaks
